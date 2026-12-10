@@ -15,16 +15,16 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 🐋 Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Prepare output dir
         run: mkdir -p out
 
       - name: 🏗️ Build tarball for tests (no HCL changes)
-        uses: docker/bake-action@v6
+        uses: docker/bake-action@v7
         env:
           STREAM: ${{ env.stream }}
         with:
